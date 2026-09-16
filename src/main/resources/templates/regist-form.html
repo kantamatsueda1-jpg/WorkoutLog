@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>regist-form</title>
+</head>
+<body><h1>筋トレメニュー登録</h1>
+
+<form action="/workouts" method="post">
+
+    <div>
+        <label for="workout_date">日付</label>
+        <input type="date"
+               id="workout_date"
+               name="workout_date">
+    </div>
+
+    <div>
+        <label for="exercise_name">種目名</label>
+        <input type="text"
+               id="exercise_name"
+               name="exercise_name"
+               placeholder="例：ベンチプレス">
+    </div>
+
+    <div>
+        <label for="weight">重量（kg）</label>
+        <input type="number"
+               id="weight"
+               name="weight"
+               step="0.5"
+               placeholder="例：80">
+    </div>
+
+    <div>
+        <label for="reps">回数</label>
+        <input type="number"
+               id="reps"
+               name="reps"
+               placeholder="例：10">
+    </div>
+
+    <div>
+        <label for="sets">セット数</label>
+        <input type="number"
+               id="sets"
+               name="sets"
+               placeholder="例：3">
+    </div>
+
+    <div>
+        <label for="memo">メモ</label>
+        <textarea id="memo"
+                  name="memo"
+                  placeholder="フォームや体調など"></textarea>
+    </div>
+
+    <button type="submit">登録</button>
+
+</form>
+</body>
+</html>
