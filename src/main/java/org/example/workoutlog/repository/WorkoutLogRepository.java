@@ -1,6 +1,8 @@
 package org.example.workoutlog.repository;
 
 
-public interface WorkoutLogRepository {
-     void regist();
+import org.example.workoutlog.entity.WorkoutLog;
+import org.springframework.data.repository.ListCrudRepository;
+
+public interface WorkoutLogRepository extends ListCrudRepository<WorkoutLog, Integer> {
 }

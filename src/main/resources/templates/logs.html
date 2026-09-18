@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>WorkoutLog</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h1>ログ</h1>
+
+<table>
+    <tr>
+        <th >日付</th>
+        <th >メニュー</th>
+        <th >重量</th>
+        <th >レップ数</th>
+        <th >セット</th>
+        <th >メモ</th>
+    </tr>
+        <<tr th:each="workout : ${workouts}">
+        <td th:text="${workout.workout_date}"></td>
+        <td th:text="${workout.exercise_name}"></td>
+        <td th:text="${workout.weight}"></td>
+        <td th:text="${workout.reps}"></td>
+    </tr>
+</table>
+<!--
+<form th:action="@{/edit/{id}(id=${workout.id})}" method="post">
+    <input type="submit" value="編集する">
+</form>
+th:href=""
+<form th:action="@{/dashboard}" method="get">
+    <input type="submit" value="ダッシュボード">
+</form>
+-->
+
+</body>
+</html>

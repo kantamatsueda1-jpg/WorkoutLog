@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title>regist-form</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body><h1>筋トレメニュー登録</h1>
 
-<form action="/workouts" method="post">
+<form action="/workouts" method="post"
+    th:object="${workoutForm}">
 
     <div>
         <label for="workout_date">日付</label>
         <input type="date"
                id="workout_date"
-               name="workout_date">
+               name="workout_date"
+               th:field="*{workout_date}">
     </div>
 
     <div>
@@ -20,7 +23,8 @@
         <input type="text"
                id="exercise_name"
                name="exercise_name"
-               placeholder="例：ベンチプレス">
+               placeholder="例：ベンチプレス"
+               th:field="*{exercise_name}">
     </div>
 
     <div>
@@ -29,7 +33,8 @@
                id="weight"
                name="weight"
                step="0.5"
-               placeholder="例：80">
+               placeholder="例：80"
+               th:field="*{weight}">
     </div>
 
     <div>
@@ -37,7 +42,8 @@
         <input type="number"
                id="reps"
                name="reps"
-               placeholder="例：10">
+               placeholder="例：10"
+               th:field="*{reps}">
     </div>
 
     <div>
@@ -45,14 +51,16 @@
         <input type="number"
                id="sets"
                name="sets"
-               placeholder="例：3">
+               placeholder="例：3"
+               th:field="*{sets}">
     </div>
 
     <div>
         <label for="memo">メモ</label>
         <textarea id="memo"
                   name="memo"
-                  placeholder="フォームや体調など"></textarea>
+                  placeholder="フォームや体調など"
+                  th:field="*{memo}"></textarea>
     </div>
 
     <button type="submit">登録</button>

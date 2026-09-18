@@ -1,0 +1,108 @@
+/* 全体 */
+body {
+    margin: 0;
+    padding: 40px 20px;
+
+    font-family: Arial, "Noto Sans JP", sans-serif;
+
+    background-color: #f5f6f8;
+    color: #333;
+}
+
+/* タイトル */
+h1 {
+    max-width: 600px;
+    margin: 0 auto 30px;
+
+    font-size: 28px;
+    text-align: center;
+}
+h2 {
+    max-width: 600px;
+    margin: 0 auto 30px;
+
+    font-size: 28px;
+    text-align: center;
+}
+
+/* フォーム */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+
+    background-color: white;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 各入力項目 */
+form > div {
+    margin-bottom: 20px;
+}
+
+
+/* ラベル */
+label {
+    display: block;
+    margin-bottom: 7px;
+
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* 入力欄 */
+input,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+
+/* メモ欄 */
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+/* 入力欄をクリックしたとき */
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #555;
+}
+
+
+/* 登録ボタン */
+button {
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #333;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ボタンにマウスを乗せたとき */
+button:hover {
+    opacity: 0.8;
+}
