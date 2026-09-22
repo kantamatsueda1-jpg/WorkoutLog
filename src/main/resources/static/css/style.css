@@ -29,7 +29,7 @@ h2 {
 form {
     max-width: 600px;
     margin: 0 auto;
-    padding: 30px;
+    padding: 0px;
 
     background-color: white;
     border-radius: 10px;
@@ -52,6 +52,7 @@ label {
     font-weight: bold;
     font-size: 14px;
 }
+
 
 
 /* 入力欄 */
@@ -105,4 +106,59 @@ button {
 /* ボタンにマウスを乗せたとき */
 button:hover {
     opacity: 0.8;
+}
+/* 履歴テーブル */
+table {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background-color: white;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ヘッダー */
+th {
+    padding: 14px 16px;
+
+    background-color: #f0f1f3;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    text-align: left;
+
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* データ */
+td {
+    padding: 15px 16px;
+
+    font-size: 14px;
+
+    border-bottom: 1px solid #eee;
+}
+
+
+/* 最後の行だけ下線を消す */
+tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 行にマウスを乗せたとき */
+tr:not(:first-child):hover {
+    background-color: #fafafa;
 }

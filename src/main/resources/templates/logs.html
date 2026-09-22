@@ -18,22 +18,25 @@
         <th >セット</th>
         <th >メモ</th>
     </tr>
-        <<tr th:each="workout : ${workouts}">
+        <tr th:each="workout : ${workouts}">
         <td th:text="${workout.workout_date}"></td>
         <td th:text="${workout.exercise_name}"></td>
         <td th:text="${workout.weight}"></td>
         <td th:text="${workout.reps}"></td>
+        <td th:text="${workout.sets}"></td>
+        <td th:text="${workout.memo}"></td>
+        <td>
+            <form th:action="@{/edit/{id}(id=${workout.id})}" method="get">
+                    <button type="submit">編集</button>
+            </form>
+        </td>
     </tr>
 </table>
-<!--
-<form th:action="@{/edit/{id}(id=${workout.id})}" method="post">
-    <input type="submit" value="編集する">
-</form>
-th:href=""
+
+
 <form th:action="@{/dashboard}" method="get">
     <input type="submit" value="ダッシュボード">
 </form>
--->
 
 </body>
 </html>

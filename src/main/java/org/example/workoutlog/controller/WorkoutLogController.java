@@ -7,6 +7,7 @@ import org.example.workoutlog.service.WorkoutLogService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.ui.Model;
 
@@ -59,6 +60,14 @@ public class WorkoutLogController {
 
 
     return "logs";
+}
+
+@GetMapping("/edit/{id}")
+    public String edit(@PathVariable int id, Model model){
+
+    WorkoutLog log = service.findById(id);
+    model.addAttribute("id",id);
+    return "edit-form";
 }
 
 }
