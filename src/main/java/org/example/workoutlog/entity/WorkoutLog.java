@@ -5,13 +5,14 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.sql.Date;
+import java.time.LocalDate;
 
 @Data
 @Table("workout_logs")
 public class WorkoutLog {
 @Id
 private int id;
-private Date workout_date;
+private LocalDate workout_date;
 private String exercise_name;
 private double weight;
 private int reps;
