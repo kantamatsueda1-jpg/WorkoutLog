@@ -1,22 +1,32 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>WorkoutLog</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダッシュボード</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-<h1>WorkoutLog</h1>
-<h2>Dashborad</h2>
+<h1>Workout Dashboard</h1>
 
-<form th:action="@{/show-regist-form}" method="get">
-    <input type="submit" value="今日のトレーニングを記録">
-</form>
+<!-- カレンダー -->
+<section>
+    <h2>カレンダー</h2>
+    <!-- 後から実装 -->
+</section>
 
-<form th:action="@{/logs}" method="get">
-    <input type="submit" value="ログを見る">
-</form>
+<!-- トレーニング状況 -->
+<section>
+    <h2>トレーニング状況</h2>
+    <!-- 後から実装 -->
+</section>
+
+<!-- 今日の記録へ -->
+<a th:href="@{/workouts/today}">
+    今日のトレーニングを見る
+</a>
 
 </body>
 </html>

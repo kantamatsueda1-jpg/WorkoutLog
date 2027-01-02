@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トレーニングメニュー</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>Training Menu</h1>
+
+<p>トレーニングする種目を選択してください。</p>
+
+<!-- 部位ごとに表示 -->
+<section th:each="bodyPart : ${bodyParts}">
+
+    <h2 th:text="${bodyPart.bodyPartName}"></h2>
+
+    <!-- 部位に属する種目 -->
+    <div th:each="exercise : ${exercises}"
+         th:if="${exercise.bodyPartId == bodyPart.bodyPartId}">
+
+        <a th:href="@{/workouts/exercises/{id}(id=${exercise.exerciseId})}"
+           th:text="${exercise.exerciseName}">
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

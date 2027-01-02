@@ -1,164 +1,164 @@
-/* 全体 */
-body {
-    margin: 0;
-    padding: 40px 20px;
 
-    font-family: Arial, "Noto Sans JP", sans-serif;
-
-    background-color: #f5f6f8;
-    color: #333;
-}
-
-/* タイトル */
-h1 {
-    max-width: 600px;
-    margin: 0 auto 30px;
-
-    font-size: 28px;
-    text-align: center;
-}
-h2 {
-    max-width: 600px;
-    margin: 0 auto 30px;
-
-    font-size: 28px;
-    text-align: center;
-}
-
-/* フォーム */
-form {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 0px;
-
-    background-color: white;
-    border-radius: 10px;
-
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-}
-
-
-/* 各入力項目 */
-form > div {
-    margin-bottom: 20px;
-}
-
-
-/* ラベル */
-label {
-    display: block;
-    margin-bottom: 7px;
-
-    font-weight: bold;
-    font-size: 14px;
-}
-
-
-
-/* 入力欄 */
-input,
-textarea {
-    width: 100%;
-    padding: 10px 12px;
-
-    border: 1px solid #ccc;
-    border-radius: 6px;
-
-    font-size: 16px;
-
+/* =========================
+   基本設定
+========================= */
+* {
     box-sizing: border-box;
 }
 
+body {
+    margin: 0;
+    padding: 32px;
+    background-color: #F3F5F7;
+    color: #202B3C;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
 
-/* メモ欄 */
+/* =========================
+   見出し
+========================= */
+h1 {
+    margin-bottom: 28px;
+    color: #202B3C;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+h2 {
+    margin-top: 28px;
+    margin-bottom: 16px;
+    color: #202B3C;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* =========================
+   フォーム全体
+========================= */
+form {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #FFFFFF;
+    border: 1px solid #E5E9EF;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(32, 43, 60, 0.06);
+}
+
+/* 入力項目 */
+form div {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #465367;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   入力欄
+========================= */
+input,
+select,
 textarea {
-    min-height: 120px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #DCE2E9;
+    border-radius: 9px;
+    background: #FAFBFC;
+    color: #202B3C;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #202B3C;
+    box-shadow: 0 0 0 3px rgba(32, 43, 60, 0.09);
+    background: #FFFFFF;
+}
+
+input[readonly] {
+    background: #EDF0F4;
+    color: #687386;
+    cursor: default;
+}
+
+textarea {
+    min-height: 100px;
     resize: vertical;
 }
 
-
-/* 入力欄をクリックしたとき */
-input:focus,
-textarea:focus {
-    outline: none;
-    border-color: #555;
+/* =========================
+   種目セクション
+========================= */
+hr {
+    margin: 28px 0;
+    border: none;
+    border-top: 1px solid #E8ECF1;
 }
 
+h2 {
+    padding-left: 12px;
+    border-left: 4px solid #A8C957;
+}
 
-/* 登録ボタン */
+/* =========================
+   ボタン
+========================= */
 button {
     width: 100%;
-    padding: 12px;
-
+    margin-top: 20px;
+    padding: 14px 20px;
     border: none;
-    border-radius: 6px;
-
-    background-color: #333;
-    color: white;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-
-/* ボタンにマウスを乗せたとき */
-button:hover {
-    opacity: 0.8;
-}
-/* 履歴テーブル */
-table {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-
-    border-collapse: separate;
-    border-spacing: 0;
-
-    background-color: white;
-
-    border: 1px solid #ddd;
     border-radius: 10px;
-
-    overflow: hidden;
-
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    background: #202B3C;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
 }
 
-
-/* ヘッダー */
-th {
-    padding: 14px 16px;
-
-    background-color: #f0f1f3;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    text-align: left;
-
-    border-bottom: 1px solid #ddd;
+button:hover {
+    background: #34445C;
+    transform: translateY(-1px);
 }
 
-
-/* データ */
-td {
-    padding: 15px 16px;
-
-    font-size: 14px;
-
-    border-bottom: 1px solid #eee;
+button:active {
+    transform: translateY(0);
 }
 
-
-/* 最後の行だけ下線を消す */
-tr:last-child td {
-    border-bottom: none;
+/* =========================
+   エラーメッセージ
+========================= */
+span {
+    color: #D9534F;
+    font-size: 12px;
 }
 
+/* =========================
+   スマートフォン対応
+========================= */
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
 
-/* 行にマウスを乗せたとき */
-tr:not(:first-child):hover {
-    background-color: #fafafa;
+    h1 {
+        font-size: 23px;
+    }
+
+    form {
+        padding: 22px 18px;
+        border-radius: 12px;
+    }
 }

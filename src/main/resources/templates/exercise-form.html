@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トレーニング記録</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>トレーニング記録</h1>
+
+<!-- 選択した種目 -->
+<h2 th:text="${exercise.exerciseName}"></h2>
+
+<form th:action="@{/workouts}" method="post"
+      th:object="${workoutRegistrationForm}">
+
+    <!-- トレーニング日 -->
+    <input type="hidden" th:field="*{workoutDate}">
+
+    <!-- 選択した種目ID -->
+    <input type="hidden"
+           th:field="*{exercises[0].exerciseId}">
+
+    <!-- メモ -->
+    <div>
+        <label for="memo">メモ</label>
+        <textarea id="memo" th:field="*{memo}"></textarea>
+    </div>
+
+    <!-- セット入力 -->
+    <section>
+        <h2>セット内容</h2>
+
+        <div th:each="set, stat : *{exercises[0].sets}">
+
+            <p th:text="${stat.count} + 'セット目'"></p>
+
+            <label>重量（kg）</label>
+            <input type="number" step="0.5"
+                   th:field="*{exercises[0].sets[__${stat.index}__].weight}">
+
+            <label>回数</label>
+            <input type="number"
+                   th:field="*{exercises[0].sets[__${stat.index}__].reps}">
+
+            <input type="hidden"
+                   th:field="*{exercises[0].sets[__${stat.index}__].setNumber}">
+        </div>
+    </section>
+
+    <button type="submit">記録を登録</button>
+
+</form>
+
+</body>
+</html>
